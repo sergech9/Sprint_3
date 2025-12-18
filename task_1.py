@@ -35,9 +35,9 @@ class OnlineSalesRegisterCollector:
         total = []
 
         for i in self.__name_items:
-            total.append(self.__name_items[i])
+            total.append(self.__item_price[i])
 
-        if len(total) > 10:
+        if self.__number_items > 10:
             return sum(total) * 0.9
         else:
             return sum(total)
@@ -53,7 +53,7 @@ class OnlineSalesRegisterCollector:
         for i in twenty_percent_tax:
             total.append(self.__item_price[i])
 
-        if len(total) > 10:
+        if self.__number_items > 10:
             return sum(total) * 0.9 * 0.2
         else:
             return sum(total) * 0.2
@@ -63,13 +63,13 @@ class OnlineSalesRegisterCollector:
         total = []
 
         for i in self.__name_items:
-            if self.__tax_rate[i] == 20:
+            if self.__tax_rate[i] == 10:
                 ten_percent_tax.append(i)
 
         for i in ten_percent_tax:
             total.append(self.__item_price[i])
 
-        if len(total) > 10:
+        if self.__number_items > 10:
             return sum(total) * 0.9 * 0.1
         else:
             return sum(total) * 0.1
@@ -79,7 +79,7 @@ class OnlineSalesRegisterCollector:
     
     @staticmethod
     def get_telephone_number(telephone_number):
-        if telephone_number is not int:
+        if not isinstance(telephone_number, int):
             raise ValueError('Необходимо ввести цифры')
         
         if len(telephone_number) > 10:
